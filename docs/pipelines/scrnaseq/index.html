@@ -138,41 +138,30 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Single-cell RNA-seq Pipeline</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Workflow Steps</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/scrnaseq/01-cellranger.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">CellRanger Alignmnet</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/scrnaseq/02-cellbender.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ambient RNA Correction with CellBender</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/scrnaseq/03-processing-integration.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">scRNAseq Processing and Integration</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/scrnaseq/04-numbat-cnv-inference.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">CNV Inference using Numbat</span></a>
   </div>
 </li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -186,13 +175,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#pipeline-steps" id="toc-pipeline-steps" class="nav-link" data-scroll-target="#pipeline-steps">Pipeline Steps</a>
   <ul class="collapse">
-  <li><a href="#cell-ranger-processing" id="toc-cell-ranger-processing" class="nav-link" data-scroll-target="#cell-ranger-processing">1. Cell Ranger Processing</a></li>
-  <li><a href="#ambient-rna-correction" id="toc-ambient-rna-correction" class="nav-link" data-scroll-target="#ambient-rna-correction">2. Ambient RNA Correction</a></li>
-  <li><a href="#data-processing-and-integration" id="toc-data-processing-and-integration" class="nav-link" data-scroll-target="#data-processing-and-integration">3. Data processing and Integration</a></li>
-  <li><a href="#copy-number-variation-inference" id="toc-copy-number-variation-inference" class="nav-link" data-scroll-target="#copy-number-variation-inference">4. Copy Number Variation Inference</a></li>
+  <li><a href="#cell-ranger-processing-read-more" id="toc-cell-ranger-processing-read-more" class="nav-link" data-scroll-target="#cell-ranger-processing-read-more">1. Cell Ranger Processing <strong>Read More →</strong></a></li>
+  <li><a href="#ambient-rna-correction-read-more" id="toc-ambient-rna-correction-read-more" class="nav-link" data-scroll-target="#ambient-rna-correction-read-more">2. Ambient RNA Correction <strong>Read More →</strong></a></li>
+  <li><a href="#data-processing-and-integration-read-more" id="toc-data-processing-and-integration-read-more" class="nav-link" data-scroll-target="#data-processing-and-integration-read-more">3. Data processing and Integration <strong>Read More →</strong></a></li>
+  <li><a href="#copy-number-variation-inference-read-more" id="toc-copy-number-variation-inference-read-more" class="nav-link" data-scroll-target="#copy-number-variation-inference-read-more">4. Copy Number Variation Inference <strong>Read More →</strong></a></li>
   </ul></li>
-  <li><a href="#required-inputs" id="toc-required-inputs" class="nav-link" data-scroll-target="#required-inputs">Required Inputs</a></li>
-  <li><a href="#expected-outputs" id="toc-expected-outputs" class="nav-link" data-scroll-target="#expected-outputs">Expected Outputs</a></li>
   <li><a href="#recommended-resources" id="toc-recommended-resources" class="nav-link" data-scroll-target="#recommended-resources">Recommended Resources</a></li>
   </ul>
 </nav>
@@ -252,79 +239,22 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="pipeline-steps" class="level2">
 <h2 class="anchored" data-anchor-id="pipeline-steps">Pipeline Steps</h2>
-<section id="cell-ranger-processing" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="cell-ranger-processing">1. Cell Ranger Processing</h3>
-<p><a href="../../pipelines/scrnaseq/01-cellranger.html"><strong>Read More →</strong></a></p>
+<section id="cell-ranger-processing-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="cell-ranger-processing-read-more">1. Cell Ranger Processing <a href="../../pipelines/scrnaseq/01-cellranger.html"><strong>Read More →</strong></a></h3>
 <p>Demultiplexing, alignment, and UMI counting with Cell Ranger.</p>
-<div class="tag-cloud">
-<p><span class="tag">Cell Ranger</span> <span class="tag">FASTQ</span> <span class="tag">10x Genomics</span></p>
-</div>
 </section>
-<section id="ambient-rna-correction" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="ambient-rna-correction">2. Ambient RNA Correction</h3>
-<p><a href="../../pipelines/scrnaseq/02-cellbender.html"><strong>Read More →</strong></a></p>
+<section id="ambient-rna-correction-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="ambient-rna-correction-read-more">2. Ambient RNA Correction <a href="../../pipelines/scrnaseq/02-cellbender.html"><strong>Read More →</strong></a></h3>
 <p>Removing ambient RNA contamination using CellBender.</p>
-<div class="tag-cloud">
-<p><span class="tag">cellbender</span> <span class="tag">Ambient RNA correction</span> <span class="tag">QC</span></p>
-</div>
 </section>
-<section id="data-processing-and-integration" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="data-processing-and-integration">3. Data processing and Integration</h3>
-<p><a href="../../pipelines/scrnaseq/03-processing-integration.html"><strong>Read More →</strong></a></p>
+<section id="data-processing-and-integration-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="data-processing-and-integration-read-more">3. Data processing and Integration <a href="../../pipelines/scrnaseq/03-processing-integration.html"><strong>Read More →</strong></a></h3>
 <p>Normalization, identification of highly variable genes, and data integration.</p>
-<div class="tag-cloud">
-<p><span class="tag">Integration</span> <span class="tag">Seurat</span> <span class="tag">HVGs</span></p>
-</div>
 </section>
-<section id="copy-number-variation-inference" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="copy-number-variation-inference">4. Copy Number Variation Inference</h3>
-<p><a href="../../pipelines/scrnaseq/04-numbat-cnv-inference.html"><strong>Read More →</strong></a></p>
+<section id="copy-number-variation-inference-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="copy-number-variation-inference-read-more">4. Copy Number Variation Inference <a href="../../pipelines/scrnaseq/04-numbat-cnv-inference.html"><strong>Read More →</strong></a></h3>
 <p>For Tumor samples, infer copy number variations using Numbat.</p>
-<div class="tag-cloud">
-<p><span class="tag">PCA</span> <span class="tag">UMAP</span> <span class="tag">Louvain</span></p>
-</div>
 </section>
-</section>
-<section id="required-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="required-inputs">Required Inputs</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Description</th>
-<th>Source</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Raw FASTQ files</td>
-<td>Sequencing reads</td>
-<td>Sequencer</td>
-</tr>
-<tr class="even">
-<td>Reference genome</td>
-<td>Cell Ranger reference</td>
-<td>10x Genomics</td>
-</tr>
-<tr class="odd">
-<td>Sample metadata</td>
-<td>Sample information</td>
-<td>User-provided</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="expected-outputs" class="level2">
-<h2 class="anchored" data-anchor-id="expected-outputs">Expected Outputs</h2>
-<ul>
-<li>Quality control reports</li>
-<li>Filtered count matrices</li>
-<li>UMAP/tSNE visualizations</li>
-<li>Cluster assignments</li>
-<li>Cell type annotations</li>
-<li>Marker gene lists</li>
-<li>Differential expression between clusters</li>
-</ul>
 </section>
 <section id="recommended-resources" class="level2">
 <h2 class="anchored" data-anchor-id="recommended-resources">Recommended Resources</h2>
@@ -746,26 +676,6 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>© 2026 Ahmed Elhossiny · Memorial Sloan Kettering Cancer Center</p>
-</div>   
-    <div class="nav-footer-center">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
-</div>
-    <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/aelhossiny">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
-    </div>
-  </div>
-</footer>
 
 
 

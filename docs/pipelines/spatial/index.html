@@ -23,41 +23,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -274,21 +239,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#platforms-covered" id="toc-platforms-covered" class="nav-link" data-scroll-target="#platforms-covered">Platforms Covered</a>
   <ul class="collapse">
-  <li><a href="#x-genomics-visium" id="toc-x-genomics-visium" class="nav-link" data-scroll-target="#x-genomics-visium">10x Genomics Visium</a></li>
-  <li><a href="#x-genomics-xenium" id="toc-x-genomics-xenium" class="nav-link" data-scroll-target="#x-genomics-xenium">10x Genomics Xenium</a></li>
+  <li><a href="#x-genomics-visium-read-more" id="toc-x-genomics-visium-read-more" class="nav-link" data-scroll-target="#x-genomics-visium-read-more">10x Genomics Visium <strong>Read More→</strong></a></li>
+  <li><a href="#x-genomics-xenium-read-more" id="toc-x-genomics-xenium-read-more" class="nav-link" data-scroll-target="#x-genomics-xenium-read-more">10x Genomics Xenium <strong>Read More→</strong></a></li>
   </ul></li>
-  <li><a href="#key-analysis-concepts" id="toc-key-analysis-concepts" class="nav-link" data-scroll-target="#key-analysis-concepts">Key Analysis Concepts</a>
-  <ul class="collapse">
-  <li><a href="#spot-deconvolution-visium" id="toc-spot-deconvolution-visium" class="nav-link" data-scroll-target="#spot-deconvolution-visium">Spot Deconvolution (Visium)</a></li>
-  <li><a href="#spatial-domains" id="toc-spatial-domains" class="nav-link" data-scroll-target="#spatial-domains">Spatial Domains</a></li>
-  <li><a href="#spatially-variable-genes" id="toc-spatially-variable-genes" class="nav-link" data-scroll-target="#spatially-variable-genes">Spatially Variable Genes</a></li>
-  </ul></li>
-  <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick Start</a>
-  <ul class="collapse">
-  <li><a href="#visium-with-seurat" id="toc-visium-with-seurat" class="nav-link" data-scroll-target="#visium-with-seurat">Visium with Seurat</a></li>
-  <li><a href="#visium-with-scanpysquidpy" id="toc-visium-with-scanpysquidpy" class="nav-link" data-scroll-target="#visium-with-scanpysquidpy">Visium with Scanpy/Squidpy</a></li>
-  </ul></li>
-  <li><a href="#applications" id="toc-applications" class="nav-link" data-scroll-target="#applications">Applications</a></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
   </ul>
 </nav>
@@ -326,25 +279,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <pre class="mermaid mermaid-js">flowchart LR
     subgraph Visium
-        A1[Raw Data] --&gt; B1[Space Ranger]
-        B1 --&gt; C1[Seurat/Scanpy]
+        A1[Gene Expression and Spots Coordinates] --&gt; B1[Cell Type Deconvolution]
+        B1 --&gt; C1[Integration and Batch Correction]
+        C1 --&gt; D1[Spatial Clustering]
+        D1 --&gt; E1[Domain Identification]
     end
-    
+
     subgraph Xenium
-        A2[Raw Data] --&gt; B2[Xenium Ranger]
-        B2 --&gt; C2[Analysis]
+        A2[Transcripts Coordinates] --&gt; B2[Segmentation]
+        B2 --&gt; C2[Integration and Batch Correction]
+        C2 --&gt; D2[Cell Type Annotation]
     end
-    
-    C1 --&gt; D[Spatial Analysis]
-    C2 --&gt; D
+
+    E1 --&gt; D[Spatial Analysis]
+    D2 --&gt; D
     D --&gt; E[Visualization]
-    D --&gt; F[Integration]
-    
-    style A1 fill:#e74c3c,color:white
-    style A2 fill:#e74c3c,color:white
-    style B1 fill:#f39c12,color:white
-    style B2 fill:#f39c12,color:white
-    style D fill:#27ae60,color:white
+
+    style A1 fill:#e74c3c,stroke:#c0392b,color:#fff
+    style B1 fill:#f39c12,stroke:#d68910,color:#fff
+    style C1 fill:#3498db,stroke:#2980b9,color:#fff
+    style D1 fill:#9b59b6,stroke:#8e44ad,color:#fff
+    style E1 fill:#1abc9c,stroke:#16a085,color:#fff
+
+    style A2 fill:#e67e22,stroke:#ca6f1e,color:#fff
+    style B2 fill:#16a085,stroke:#117a65,color:#fff
+    style C2 fill:#3498db,stroke:#2980b9,color:#fff
+    style D2 fill:#8e44ad,stroke:#76448a,color:#fff
+
+    style D fill:#27ae60,stroke:#1e8449,color:#fff
+    style E fill:#2c3e50,stroke:#1b2631,color:#fff
+
+    style Visium fill:none,stroke:#3498db,stroke-width:2px,color:#3498db
+    style Xenium fill:none,stroke:#9b59b6,stroke-width:2px,color:#9b59b6
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -354,140 +320,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="platforms-covered" class="level2">
 <h2 class="anchored" data-anchor-id="platforms-covered">Platforms Covered</h2>
-<section id="x-genomics-visium" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="x-genomics-visium">10x Genomics Visium</h3>
-<p><a href="../../pipelines/spatial/visium/01-spaceranger.html"><strong>View Workflow →</strong></a></p>
+<section id="x-genomics-visium-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="x-genomics-visium-read-more">10x Genomics Visium <a href="../../pipelines/spatial/visium/01-spaceranger.html"><strong>Read More→</strong></a></h3>
 <p>Capture areas with ~5,000 spots, each containing 1-10 cells. Genome-wide gene expression with spatial coordinates.</p>
-<div class="tag-cloud">
-<p><span class="tag">Space Ranger</span> <span class="tag">Seurat</span> <span class="tag">55µm spots</span></p>
-</div>
 </section>
-<section id="x-genomics-xenium" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="x-genomics-xenium">10x Genomics Xenium</h3>
-<p><a href="xenium/01-preprocessing.qmd"><strong>View Workflow →</strong></a></p>
+<section id="x-genomics-xenium-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="x-genomics-xenium-read-more">10x Genomics Xenium <a href="xenium/01-preprocessing.qmd"><strong>Read More→</strong></a></h3>
 <p>In situ hybridization-based platform with subcellular resolution. Targeted panel of genes (~300-5000).</p>
-<div class="tag-cloud">
-<p><span class="tag">Xenium Ranger</span> <span class="tag">Single-cell</span> <span class="tag">Subcellular</span></p>
-</div>
 </section>
-</section>
-<section id="key-analysis-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-analysis-concepts">Key Analysis Concepts</h2>
-<section id="spot-deconvolution-visium" class="level3">
-<h3 class="anchored" data-anchor-id="spot-deconvolution-visium">Spot Deconvolution (Visium)</h3>
-<p>Since Visium spots contain multiple cells, deconvolution estimates cell type composition:</p>
-<ul>
-<li><strong>RCTD</strong> (Robust Cell Type Decomposition)</li>
-<li><strong>SPOTlight</strong></li>
-<li><strong>Cell2location</strong></li>
-<li><strong>Tangram</strong></li>
-</ul>
-</section>
-<section id="spatial-domains" class="level3">
-<h3 class="anchored" data-anchor-id="spatial-domains">Spatial Domains</h3>
-<p>Identify spatially coherent regions:</p>
-<ul>
-<li><strong>BayesSpace</strong> - Bayesian clustering with spatial priors</li>
-<li><strong>SpaGCN</strong> - Graph convolutional network approach</li>
-<li><strong>STAGATE</strong> - Graph attention network</li>
-</ul>
-</section>
-<section id="spatially-variable-genes" class="level3">
-<h3 class="anchored" data-anchor-id="spatially-variable-genes">Spatially Variable Genes</h3>
-<p>Find genes with spatial expression patterns:</p>
-<ul>
-<li><strong>SpatialDE</strong> - Gaussian process regression</li>
-<li><strong>SPARK</strong> - Spatial pattern recognition</li>
-<li><strong>Trendsceek</strong> - Marked point process</li>
-</ul>
-</section>
-</section>
-<section id="quick-start" class="level2">
-<h2 class="anchored" data-anchor-id="quick-start">Quick Start</h2>
-<section id="visium-with-seurat" class="level3">
-<h3 class="anchored" data-anchor-id="visium-with-seurat">Visium with Seurat</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(Seurat)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Space Ranger output</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">Load10X_Spatial</span>(<span class="st">"spaceranger_output/outs/"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic processing</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">SCTransform</span>(spatial_data, <span class="at">assay =</span> <span class="st">"Spatial"</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">RunPCA</span>(spatial_data)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">FindNeighbors</span>(spatial_data, <span class="at">dims =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">FindClusters</span>(spatial_data, <span class="at">resolution =</span> <span class="fl">0.8</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>spatial_data <span class="ot">&lt;-</span> <span class="fu">RunUMAP</span>(spatial_data, <span class="at">dims =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Spatial visualization</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">SpatialDimPlot</span>(spatial_data, <span class="at">label =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">SpatialFeaturePlot</span>(spatial_data, <span class="at">features =</span> <span class="fu">c</span>(<span class="st">"EPCAM"</span>, <span class="st">"VIM"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="visium-with-scanpysquidpy" class="level3">
-<h3 class="anchored" data-anchor-id="visium-with-scanpysquidpy">Visium with Scanpy/Squidpy</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scanpy <span class="im">as</span> sc</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> squidpy <span class="im">as</span> sq</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>adata <span class="op">=</span> sc.read_visium(<span class="st">"spaceranger_output/outs/"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic processing</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>sc.pp.filter_genes(adata, min_cells<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>sc.pp.normalize_total(adata)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>sc.pp.log1p(adata)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>sc.pp.highly_variable_genes(adata, n_top_genes<span class="op">=</span><span class="dv">2000</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensionality reduction</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>sc.pp.pca(adata)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>sc.pp.neighbors(adata)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>sc.tl.umap(adata)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>sc.tl.leiden(adata)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Spatial visualization</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>sq.pl.spatial_scatter(adata, color<span class="op">=</span><span class="st">"leiden"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-</section>
-<section id="applications" class="level2">
-<h2 class="anchored" data-anchor-id="applications">Applications</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Application</th>
-<th>Methods</th>
-<th>Platform</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Tumor microenvironment</td>
-<td>Deconvolution, spatial neighborhoods</td>
-<td>Both</td>
-</tr>
-<tr class="even">
-<td>Tissue architecture</td>
-<td>Spatial clustering, domain detection</td>
-<td>Both</td>
-</tr>
-<tr class="odd">
-<td>Cell-cell interactions</td>
-<td>Ligand-receptor analysis</td>
-<td>Both</td>
-</tr>
-<tr class="even">
-<td>Marker mapping</td>
-<td>Spatially variable genes</td>
-<td>Both</td>
-</tr>
-<tr class="odd">
-<td>Single-cell resolution</td>
-<td>Cell segmentation</td>
-<td>Xenium</td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="resources" class="level2">
 <h2 class="anchored" data-anchor-id="resources">Resources</h2>
@@ -909,26 +749,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>© 2026 Ahmed Elhossiny · Memorial Sloan Kettering Cancer Center</p>
-</div>   
-    <div class="nav-footer-center">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
-</div>
-    <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/aelhossiny">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
-    </div>
-  </div>
-</footer>
 
 
 

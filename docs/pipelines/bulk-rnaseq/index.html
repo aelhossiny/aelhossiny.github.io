@@ -23,41 +23,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -173,53 +138,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Bulk RNA-seq Pipeline</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Workflow Steps</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/01-preprocessing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Preprocessing &amp; Quality Control</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/02-alignment.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Read Alignment</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/03-quantification.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Gene Quantification</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/04-differential-expression.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Differential Expression Analysis</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/05-pathway-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Pathway &amp; Functional Analysis</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/06-TCGA_Scoring.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">TCGA-PAAD Scoring</span></a>
   </div>
 </li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -233,15 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#pipeline-steps" id="toc-pipeline-steps" class="nav-link" data-scroll-target="#pipeline-steps">Pipeline Steps</a>
   <ul class="collapse">
-  <li><a href="#preprocessing-quality-control" id="toc-preprocessing-quality-control" class="nav-link" data-scroll-target="#preprocessing-quality-control">1. Preprocessing &amp; Quality Control</a></li>
-  <li><a href="#read-alignment" id="toc-read-alignment" class="nav-link" data-scroll-target="#read-alignment">2. Read Alignment</a></li>
-  <li><a href="#quantification" id="toc-quantification" class="nav-link" data-scroll-target="#quantification">3. Quantification</a></li>
-  <li><a href="#differential-expression-analysis" id="toc-differential-expression-analysis" class="nav-link" data-scroll-target="#differential-expression-analysis">4. Differential Expression Analysis</a></li>
-  <li><a href="#pathway-functional-analysis" id="toc-pathway-functional-analysis" class="nav-link" data-scroll-target="#pathway-functional-analysis">5. Pathway &amp; Functional Analysis</a></li>
+  <li><a href="#preprocessing-quality-control-read-more" id="toc-preprocessing-quality-control-read-more" class="nav-link" data-scroll-target="#preprocessing-quality-control-read-more">1. Preprocessing &amp; Quality Control <strong>Read More →</strong></a></li>
+  <li><a href="#read-alignment-read-more" id="toc-read-alignment-read-more" class="nav-link" data-scroll-target="#read-alignment-read-more">2. Read Alignment <strong>Read More →</strong></a></li>
+  <li><a href="#quantification-read-more" id="toc-quantification-read-more" class="nav-link" data-scroll-target="#quantification-read-more">3. Quantification <strong>Read More →</strong></a></li>
+  <li><a href="#differential-expression-analysis-read-more" id="toc-differential-expression-analysis-read-more" class="nav-link" data-scroll-target="#differential-expression-analysis-read-more">4. Differential Expression Analysis <strong>Read More →</strong></a></li>
+  <li><a href="#pathway-functional-analysis-read-more" id="toc-pathway-functional-analysis-read-more" class="nav-link" data-scroll-target="#pathway-functional-analysis-read-more">5. Pathway &amp; Functional Analysis <strong>Read More →</strong></a></li>
   </ul></li>
-  <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick Start</a></li>
-  <li><a href="#required-inputs" id="toc-required-inputs" class="nav-link" data-scroll-target="#required-inputs">Required Inputs</a></li>
-  <li><a href="#expected-outputs" id="toc-expected-outputs" class="nav-link" data-scroll-target="#expected-outputs">Expected Outputs</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -299,102 +250,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="pipeline-steps" class="level2">
 <h2 class="anchored" data-anchor-id="pipeline-steps">Pipeline Steps</h2>
-<section id="preprocessing-quality-control" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="preprocessing-quality-control">1. Preprocessing &amp; Quality Control</h3>
-<p><a href="../../pipelines/bulk-rnaseq/01-preprocessing.html"><strong>Read More →</strong></a></p>
+<section id="preprocessing-quality-control-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="preprocessing-quality-control-read-more">1. Preprocessing &amp; Quality Control <a href="../../pipelines/bulk-rnaseq/01-preprocessing.html"><strong>Read More →</strong></a></h3>
 <p>Quality assessment with FastQC/MultiQC and adapter trimming with fastp or Trimmomatic.</p>
-<div class="tag-cloud">
-<p><span class="tag">FastQC</span> <span class="tag">MultiQC</span> <span class="tag">fastp</span> <span class="tag">Bash</span></p>
-</div>
 </section>
-<section id="read-alignment" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="read-alignment">2. Read Alignment</h3>
-<p><a href="../../pipelines/bulk-rnaseq/02-alignment.html"><strong>Read More →</strong></a></p>
+<section id="read-alignment-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="read-alignment-read-more">2. Read Alignment <a href="../../pipelines/bulk-rnaseq/02-alignment.html"><strong>Read More →</strong></a></h3>
 <p>Alignment to reference genome using STAR or HISAT2.</p>
-<div class="tag-cloud">
-<p><span class="tag">STAR</span> <span class="tag">HISAT2</span> <span class="tag">SAMtools</span></p>
-</div>
 </section>
-<section id="quantification" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="quantification">3. Quantification</h3>
-<p><a href="../../pipelines/bulk-rnaseq/03-quantification.html"><strong>Read More →</strong></a></p>
+<section id="quantification-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="quantification-read-more">3. Quantification <a href="../../pipelines/bulk-rnaseq/03-quantification.html"><strong>Read More →</strong></a></h3>
 <p>Gene-level count quantification using featureCounts or Salmon.</p>
-<div class="tag-cloud">
-<p><span class="tag">featureCounts</span> <span class="tag">Salmon</span> <span class="tag">R</span></p>
-</div>
 </section>
-<section id="differential-expression-analysis" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="differential-expression-analysis">4. Differential Expression Analysis</h3>
-<p><a href="../../pipelines/bulk-rnaseq/04-differential-expression.html"><strong>Read More →</strong></a></p>
+<section id="differential-expression-analysis-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="differential-expression-analysis-read-more">4. Differential Expression Analysis <a href="../../pipelines/bulk-rnaseq/04-differential-expression.html"><strong>Read More →</strong></a></h3>
 <p>Statistical analysis of differential gene expression using DESeq2 or edgeR.</p>
-<div class="tag-cloud">
-<p><span class="tag">DESeq2</span> <span class="tag">edgeR</span> <span class="tag">limma</span> <span class="tag">R</span></p>
-</div>
 </section>
-<section id="pathway-functional-analysis" class="level3 pipeline-card">
-<h3 class="anchored" data-anchor-id="pathway-functional-analysis">5. Pathway &amp; Functional Analysis</h3>
-<p><a href="../../pipelines/bulk-rnaseq/05-pathway-analysis.html"><strong>Read More →</strong></a></p>
+<section id="pathway-functional-analysis-read-more" class="level3 pipeline-card">
+<h3 class="anchored" data-anchor-id="pathway-functional-analysis-read-more">5. Pathway &amp; Functional Analysis <a href="../../pipelines/bulk-rnaseq/05-pathway-analysis.html"><strong>Read More →</strong></a></h3>
 <p>Gene set enrichment analysis and pathway visualization.</p>
-<div class="tag-cloud">
-<p><span class="tag">clusterProfiler</span> <span class="tag">fgsea</span> <span class="tag">enrichplot</span> <span class="tag">R</span></p>
-</div>
 </section>
-</section>
-<section id="quick-start" class="level2">
-<h2 class="anchored" data-anchor-id="quick-start">Quick Start</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install required packages</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">"DESeq2"</span>, <span class="st">"clusterProfiler"</span>, <span class="st">"org.Hs.eg.db"</span>, <span class="st">"enrichplot"</span>))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"pheatmap"</span>, <span class="st">"ggrepel"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="required-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="required-inputs">Required Inputs</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Input</th>
-<th>Description</th>
-<th>Format</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Raw reads</td>
-<td>Paired-end FASTQ files</td>
-<td><code>.fastq.gz</code></td>
-</tr>
-<tr class="even">
-<td>Reference genome</td>
-<td>Genome FASTA file</td>
-<td><code>.fa</code></td>
-</tr>
-<tr class="odd">
-<td>Gene annotation</td>
-<td>GTF annotation file</td>
-<td><code>.gtf</code></td>
-</tr>
-<tr class="even">
-<td>Sample metadata</td>
-<td>Sample information</td>
-<td><code>.csv</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="expected-outputs" class="level2">
-<h2 class="anchored" data-anchor-id="expected-outputs">Expected Outputs</h2>
-<ul>
-<li>Quality control reports (HTML)</li>
-<li>Aligned BAM files</li>
-<li>Gene count matrix</li>
-<li>Differential expression results (CSV)</li>
-<li>Enrichment analysis results</li>
-<li>Publication-ready figures</li>
-</ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -815,26 +690,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>© 2026 Ahmed Elhossiny · Memorial Sloan Kettering Cancer Center</p>
-</div>   
-    <div class="nav-footer-center">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
-</div>
-    <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/aelhossiny">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
-    </div>
-  </div>
-</footer>
 
 
 

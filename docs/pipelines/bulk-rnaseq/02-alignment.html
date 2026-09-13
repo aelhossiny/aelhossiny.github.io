@@ -117,7 +117,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pipelines/bulk-rnaseq/01-preprocessing.html">Workflow Steps</a></li><li class="breadcrumb-item"><a href="../../pipelines/bulk-rnaseq/02-alignment.html">Read Alignment</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pipelines/bulk-rnaseq/02-alignment.html">Read Alignment</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -135,53 +135,42 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Bulk RNA-seq Pipeline</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Workflow Steps</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/01-preprocessing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Preprocessing &amp; Quality Control</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/02-alignment.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Read Alignment</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/03-quantification.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Gene Quantification</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/04-differential-expression.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Differential Expression Analysis</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/05-pathway-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Pathway &amp; Functional Analysis</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pipelines/bulk-rnaseq/06-TCGA_Scoring.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">TCGA-PAAD Scoring</span></a>
   </div>
 </li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -216,7 +205,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pipelines/bulk-rnaseq/01-preprocessing.html">Workflow Steps</a></li><li class="breadcrumb-item"><a href="../../pipelines/bulk-rnaseq/02-alignment.html">Read Alignment</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Read Alignment</h1>
 <p class="subtitle lead">Step 2: Mapping reads to the reference genome</p>
@@ -852,26 +841,6 @@ samtools index sample.sorted.bam</code></pre>
   });
   </script>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-<p>© 2026 Ahmed Elhossiny · Memorial Sloan Kettering Cancer Center</p>
-</div>   
-    <div class="nav-footer-center">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
-</div>
-    <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/aelhossiny">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
-    </div>
-  </div>
-</footer>
 
 
 
