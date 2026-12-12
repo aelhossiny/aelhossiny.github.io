@@ -329,8 +329,3 @@ We generate plots to visualize the Numbat results on the UMAP. A `DimPlot` shows
 DimPlot(ref, group.by = c('compartment'))
 FeaturePlot(ref, features = c('joint_cnv_prop'), order = T)
 ```
-
-```{r}
-#| eval: false
-sessionInfo()
-```

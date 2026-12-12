@@ -561,7 +561,7 @@ We will then download the mouse database (mm39) for `annovar` as follows
 ### Downloading mouse database for annovar
 
 ```bash
-annovarPath=/path/to/annovar
+annovarPath=../tools/annovar
 mousedbPath=data/mousedb
 
 perl ${annovarPath}/annotate_variation.pl -buildver mm39 -downdb refGene $mousedbPath
@@ -600,7 +600,7 @@ samples_manifest=samples_manifest.txt
 gr_res=data/references/mgp_REL2021_snps.chr.sorted.vcf
 pon=outputs/Mutect2/pon_w_af.vcf.gz
 bait=data/references/S0276129/S0276129_Regions_mm39.bed
-annovarPath=/path/to/annovar
+annovarPath=../tools/annovar
 mousedbPath=data/mousedb
 
 tumor_sample=$(cat $samples_manifest | cut -f1 | sed -n ${SLURM_ARRAY_TASK_ID}p)
@@ -929,7 +929,7 @@ gatk --java-options "-Xmx64g" HaplotypeCaller  \
    -ERC GVCF
 
 echo "::> GATK CNNScoreVariants <::"
-gatk=/home/hossiny/gatk-4.4.0.0/gatk
+gatk=../tools/gatk-4.4.0.0/gatk
 $gatk CNNScoreVariants \
 -V ${outputDir}/${sample}.g.vcf.gz \
 -R $ref \
@@ -1027,7 +1027,7 @@ mkdir -p $outputDir
 samples_manifest=outputs/GATK_preprocess_manifest.txt
 
 sample=$(cat $samples_manifest | cut -f1 | uniq | sed -n ${SLURM_ARRAY_TASK_ID}p)
-STRELKA_INSTALL_PATH=/home/hossiny/umms-angelesc/Liposarcoma_mouse_model_project/strelka-2.9.2.centos6_x86_64
+STRELKA_INSTALL_PATH=../tools/strelka-2.9.2.centos6_x86_64
 
 echo "Analyzing ${sample}"
 
@@ -1070,7 +1070,7 @@ bgzip -c ${bait}.sorted > ${bait}.gz
 tabix -p bed ${bait}.gz
 rm ${bait}.sorted
 
-STRELKA_INSTALL_PATH=/path/to/strelka
+STRELKA_INSTALL_PATH=../tools/strelka-2.9.2.centos6_x86_64
 
 ${STRELKA_INSTALL_PATH}/bin/configureStrelkaGermlineWorkflow.py \
 --bam ${bam_dir}/sample1.bam \
@@ -1149,7 +1149,7 @@ tabix ${StrelkaOutput}
 outputDir=outputs/Strelka_Mutect2_intersection
 mkdir -p $outputDir
 
-annovarPath=/home/hossiny/umms-angelesc/Liposarcoma_mouse_model_project/annovar
+annovarPath=../tools/annovar
 mousedbPath=../data/mousedb
 
 bcftools isec -p ${outputDir}/${tumor_sample} -O z \

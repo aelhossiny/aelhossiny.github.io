@@ -1,16 +1,14 @@
 ---
 title: "Articles"
-subtitle: "Statistical methods, bioinformatics algorithms, and computational biology — written for scientists who want both intuition and rigor."
-listing:
-  contents:
-    - "em-algorithm/*.qmd"
-  sort: "date desc"
-  type: grid
-  grid-columns: 1
-  categories: false
-  fields: [image, title, description, date, reading-time, categories]
-  feed: true
 page-layout: article
 toc: false
 number-sections: false
 ---
+
+::: {.ap-coming-soon}
+
+## Coming Soon
+
+I'm working on a collection of articles about papers, methods, and topics in bioinformatics and computational biology. Check back soon!
+
+:::

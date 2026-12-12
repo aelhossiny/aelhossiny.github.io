@@ -409,10 +409,3 @@ We will save the final merged annotated object. The same object can be downloade
 ## Saving
 qsave(merged, "../outputs/Spatial_Clustering/spatial.qs")
 ```
-
-## 7 Session Info
-
-```{r}
-#| eval: true
-sessionInfo()
-```

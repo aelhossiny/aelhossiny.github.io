@@ -603,9 +603,3 @@ qsave(
   "outputs/Epithelial_Analysis/PDTumor_v_TumorPanIN_GSEA.qs"
 )
 ```
-
-## 5 Session Info
-```{r}
-#| eval: true
-sessionInfo()
-```

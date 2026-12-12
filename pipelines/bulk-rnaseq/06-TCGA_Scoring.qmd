@@ -88,9 +88,3 @@ ggplot(tcga_gsva_scores, aes(x = `LRRC15+_Fibro`, y = `AltAct_Macs`)) +
   xlab("LRRC15+ Fibro Score") + ylab("AltAct Fibro Score") +
   theme_bw()
 ```
-
-## Session Information
-```{r}
-#| eval: false
-sessionInfo()
-```

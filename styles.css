@@ -1,5 +1,17 @@
 /* Additional custom styles */
 
+/* Coming soon page */
+.ap-coming-soon {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.ap-coming-soon h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;

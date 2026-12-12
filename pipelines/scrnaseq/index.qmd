@@ -29,75 +29,24 @@ flowchart LR
 ## Pipeline Steps
 
 ::: {.pipeline-card}
-### 1. Cell Ranger Processing
-[**Read More →**](01-cellranger.qmd)
-
+### 1. Cell Ranger Processing [**Read More →**](01-cellranger.qmd)
 Demultiplexing, alignment, and UMI counting with Cell Ranger.
-
-::: {.tag-cloud}
-[Cell Ranger]{.tag}
-[FASTQ]{.tag}
-[10x Genomics]{.tag}
-:::
 :::
 
 ::: {.pipeline-card}
-### 2. Ambient RNA Correction
-[**Read More →**](02-cellbender.qmd)
-
+### 2. Ambient RNA Correction [**Read More →**](02-cellbender.qmd)
 Removing ambient RNA contamination using CellBender.
-
-::: {.tag-cloud}
-[cellbender]{.tag}
-[Ambient RNA correction]{.tag}
-[QC]{.tag}
-:::
 :::
 
 ::: {.pipeline-card}
-### 3. Data processing and Integration
-[**Read More →**](03-processing-integration.qmd)
-
+### 3. Data processing and Integration [**Read More →**](03-processing-integration.qmd)
 Normalization, identification of highly variable genes, and data integration.
-
-::: {.tag-cloud}
-[Integration]{.tag}
-[Seurat]{.tag}
-[HVGs]{.tag}
-:::
 :::
 
 ::: {.pipeline-card}
-### 4. Copy Number Variation Inference
-[**Read More →**](04-numbat-cnv-inference.qmd)
-
+### 4. Copy Number Variation Inference [**Read More →**](04-numbat-cnv-inference.qmd)
 For Tumor samples, infer copy number variations using Numbat.
-
-::: {.tag-cloud}
-[PCA]{.tag}
-[UMAP]{.tag}
-[Louvain]{.tag}
 :::
-:::
-
-
-## Required Inputs
-
-| Input | Description | Source |
-|-------|-------------|--------|
-| Raw FASTQ files | Sequencing reads | Sequencer |
-| Reference genome | Cell Ranger reference | 10x Genomics |
-| Sample metadata | Sample information | User-provided |
-
-## Expected Outputs
-
-- Quality control reports
-- Filtered count matrices
-- UMAP/tSNE visualizations
-- Cluster assignments
-- Cell type annotations
-- Marker gene lists
-- Differential expression between clusters
 
 ## Recommended Resources
 

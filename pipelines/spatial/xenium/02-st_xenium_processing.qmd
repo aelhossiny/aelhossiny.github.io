@@ -246,8 +246,3 @@ xenium_samples <- AddMetaData(xenium_samples, fibro@meta.data %>% select(fibro2_
 ```{r}
 qsave(xenium_samples, "outputs/xenium_obj_harmony_integrated.qs")
 ```
-
-## 6 Session Info
-```{r}
-sessionInfo()
-```

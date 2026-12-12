@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "!articles/01-intuition.qmd"
 
 website:
   title: "Ahmed Elhossiny"
@@ -27,14 +30,12 @@ website:
       background: light
       contents:
         - pipelines/bulk-rnaseq/index.qmd
-        - section: "Workflow Steps"
-          contents:
-            - pipelines/bulk-rnaseq/01-preprocessing.qmd
-            - pipelines/bulk-rnaseq/02-alignment.qmd
-            - pipelines/bulk-rnaseq/03-quantification.qmd
-            - pipelines/bulk-rnaseq/04-differential-expression.qmd
-            - pipelines/bulk-rnaseq/05-pathway-analysis.qmd
-            - pipelines/bulk-rnaseq/06-TCGA_Scoring.qmd
+        - pipelines/bulk-rnaseq/01-preprocessing.qmd
+        - pipelines/bulk-rnaseq/02-alignment.qmd
+        - pipelines/bulk-rnaseq/03-quantification.qmd
+        - pipelines/bulk-rnaseq/04-differential-expression.qmd
+        - pipelines/bulk-rnaseq/05-pathway-analysis.qmd
+        - pipelines/bulk-rnaseq/06-TCGA_Scoring.qmd
 
     - id: scrnaseq
       title: "Single-cell RNA-seq"
@@ -42,12 +43,10 @@ website:
       background: light
       contents:
         - pipelines/scrnaseq/index.qmd
-        - section: "Workflow Steps"
-          contents:
-            - pipelines/scrnaseq/01-cellranger.qmd
-            - pipelines/scrnaseq/02-cellbender.qmd
-            - pipelines/scrnaseq/03-processing-integration.qmd
-            - pipelines/scrnaseq/04-numbat-cnv-inference.qmd
+        - pipelines/scrnaseq/01-cellranger.qmd
+        - pipelines/scrnaseq/02-cellbender.qmd
+        - pipelines/scrnaseq/03-processing-integration.qmd
+        - pipelines/scrnaseq/04-numbat-cnv-inference.qmd
 
     - id: spatial
       title: "Spatial Transcriptomics"
@@ -76,17 +75,12 @@ website:
       style: floating
       background: light
       contents:
-        - pipelines/wes/index.qmd
-        - pipelines/wes/01-Data-Preprocessing.qmd
-        - pipelines/wes/02-Variant-Calling.qmd
-        - pipelines/wes/03-CNV-Calling.qmd
+      - pipelines/wes/index.qmd
+      - pipelines/wes/01-Data-Preprocessing.qmd
+      - pipelines/wes/02-Variant-Calling.qmd
+      - pipelines/wes/03-CNV-Calling.qmd
 
-  page-footer:
-    left: "© 2026 Ahmed Elhossiny · Memorial Sloan Kettering Cancer Center"
-    center: "Built with [Quarto](https://quarto.org)"
-    right:
-      - icon: github
-        href: https://github.com/aelhossiny
+  # page-footer:
 
 format:
   html:

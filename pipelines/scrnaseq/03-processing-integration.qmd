@@ -267,12 +267,6 @@ qsave(ref, "outputs/scRNAseq_Analysis/scRef.qs")
 
 The final processed file is deposited in Zenodo and can be downloaded from [here]()
 
-## 8 Session Info
-
-```{r}
-#| eval: false
-sessionInfo()
-```
 
 ## Next Steps
 

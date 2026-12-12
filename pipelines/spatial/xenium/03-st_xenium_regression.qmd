@@ -54,12 +54,12 @@ fiorini_data[[]] |>
 
 ```{r}
 fibro_markers <- read.csv("../Fibro Top Markers.csv", row.names = 1)
-fibro2tumor_vs_fibro3tumor <- read.csv("~/marina_turbo/Visium_Project/analysis/outputs/Fibroblasts_Analysis/stroma2_tumor_v_stroma3_Tumor.csv")
+fibro2tumor_vs_fibro3tumor <- read.csv("../outputs/Fibroblasts_Analysis/stroma2_tumor_v_stroma3_Tumor.csv")
 fibro2tumor_vs_fibro3tumor %>% 
   filter(padj < 0.05, log2FoldChange > 0.5) %>%
   pull(X) %>%
   intersect(rownames(xenium_samples)) -> fibro2_markers
-fibro3tumor_vs_fibro3gol <- read.csv("~/marina_turbo/Visium_Project/analysis/outputs/Fibroblasts_Analysis/stroma3_Tumor_v_stroma3_GoL.csv")
+fibro3tumor_vs_fibro3gol <- read.csv("../outputs/Fibroblasts_Analysis/stroma3_Tumor_v_stroma3_GoL.csv")
 fibro3tumor_vs_fibro3gol %>% 
   filter(padj < 0.05, log2FoldChange > 0.5) %>%
   pull(X) %>%

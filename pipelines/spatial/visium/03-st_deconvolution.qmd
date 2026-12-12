@@ -88,10 +88,3 @@ slurm_jobs <- Slurm_lapply(
 )
 sbatch(slurm_jobs)
 ```
-
-## 3 Session Info
-
-```{r}
-#| eval: true
-sessionInfo()
-```
