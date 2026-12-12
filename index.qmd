@@ -39,7 +39,7 @@ number-sections: false
 
 My research career is defined by a commitment to bridging computational oncology and experimental biology to accelerate the development of translatable therapeutic strategies. Trained as a pharmacist, I developed an early appreciation for the full arc of drug development—from foundational biological discovery to direct patient benefit.
 
-I pursued a PhD in Bioinformatics at the University of Michigan to build the statistical and computational foundation needed to extract meaningful biology from large-scale, complex data. Under interdisciplinary mentorship at Michigan, Johns Hopkins, and Memorial Sloan Kettering, I am focusing on dissecting epithelial and stromal co-evolution in cancer using single-cell and spatial transcriptomics.
+I pursued a PhD in Bioinformatics at the *University of Michigan* to build the statistical and computational foundation needed to extract meaningful biology from large-scale, complex data. Under interdisciplinary mentorship, I am focusing on dissecting epithelial and stromal co-evolution in cancer using single-cell and spatial transcriptomics.
 
 <!-- ## Research Interests
 
