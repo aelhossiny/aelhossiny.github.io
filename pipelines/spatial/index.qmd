@@ -53,7 +53,7 @@ Capture areas with ~5,000 spots, each containing 1-10 cells. Genome-wide gene ex
 :::
 
 ::: {.pipeline-card}
-### 10x Genomics Xenium [**Read More→**](xenium/01-preprocessing.qmd)
+### 10x Genomics Xenium [**Read More→**](xenium/01-st_xenium_segmentation.qmd)
 In situ hybridization-based platform with subcellular resolution. Targeted panel of genes (~300-5000).
 :::
 
